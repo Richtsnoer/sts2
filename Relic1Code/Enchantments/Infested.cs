@@ -15,23 +15,25 @@ public class Infested : CustomEnchantmentModel
         PlayerChoiceContext choiceContext,
         CardPlay? cardPlay)
     {
-        if (cardPlay == null)
+        // Prevent generated copies from creating more copies.
+        if (cardPlay == null || Card.CloneOf != null)
             return;
 
-        // Generated clones must not create additional copies.
-        if (Card.CloneOf != null)
-            return;
-
+        // Create a copy of the enchanted card.
         CardModel copy = Card.CreateClone();
 
+        // The generated copy costs 0 energy.
         copy.EnergyCost.SetThisCombat(0, false);
 
+        // Add the copy to the bottom of the draw pile.
         var result = await CardPileCmd.AddGeneratedCardToCombat(
             copy,
             PileType.Draw,
             Card.Owner,
-            CardPilePosition.Bottom);
+            CardPilePosition.Bottom
+        );
 
+        // Show the generated card being added.
         CardCmd.PreviewCardPileAdd(result);
     }
 }

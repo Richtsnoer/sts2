@@ -1,8 +1,10 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -14,6 +16,13 @@ namespace Relic1.Relic1Code.Relics;
 public class Will : Relic1Relic
 {
     public override RelicRarity Rarity => RelicRarity.Uncommon;
+
+    // Show the Infested explanation when hovering over the relic,
+    // including its preview before the player picks it up.
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        ModelDb.Enchantment<Infested>().HoverTip
+    ];
 
     public override async Task AfterObtained()
     {

@@ -1,5 +1,5 @@
 ﻿{
   "RELIC1-INFESTED.title": "Infested",
-  "RELIC1-INFESTED.extraCardText": "Create a 0-cost copy of this card and add it to your draw pile.",
-  "RELIC1-INFESTED.description": "When you play this card, create a 0-cost copy of it and add it to your draw pile."
+  "RELIC1-INFESTED.description": "When this card is played, add a 0-cost copy of it to the bottom of your draw pile.",
+  "RELIC1-INFESTED.extraCardText": "[gold]Infested[/gold]"
 }
